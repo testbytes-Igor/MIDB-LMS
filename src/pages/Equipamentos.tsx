@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import Layout from "../components/Layout";
+import NovoEquipamentoModal from "../components/equipamentos/NovoEquipamentoModal";
 
 interface Equipamento {
   id: string;
@@ -15,6 +16,7 @@ export default function Equipamentos() {
   const [equipamentos, setEquipamentos] = useState<Equipamento[]>([]);
   const [loading, setLoading] = useState(true);
   const [busca, setBusca] = useState("");
+  const [modalAberto, setModalAberto] = useState(false);
 
   async function carregarEquipamentos() {
     const { data, error } = await supabase
@@ -53,14 +55,26 @@ export default function Equipamentos() {
 
   return (
     <Layout>
+
+      <NovoEquipamentoModal
+        aberto={modalAberto}
+        onClose={() => setModalAberto(false)}
+        onSuccess={carregarEquipamentos}
+      />
+
       <div className="flex justify-between items-center mb-6">
+
         <h1 className="text-3xl font-bold">
           Equipamentos
         </h1>
 
-        <button className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg font-medium">
+        <button
+          onClick={() => setModalAberto(true)}
+          className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg"
+        >
           + Novo Equipamento
         </button>
+
       </div>
 
       <input
@@ -68,11 +82,13 @@ export default function Equipamentos() {
         placeholder="Pesquisar equipamento..."
         value={busca}
         onChange={(e) => setBusca(e.target.value)}
-        className="w-full mb-6 bg-slate-800 border border-slate-700 rounded-lg px-4 py-3 text-white"
+        className="w-full mb-6 bg-slate-800 border border-slate-700 rounded-lg px-4 py-3"
       />
 
       <div className="bg-slate-900 rounded-xl p-6 overflow-auto">
+
         <table className="w-full">
+
           <thead>
             <tr className="border-b border-slate-700">
               <th className="text-left p-3">Tag</th>
@@ -84,6 +100,7 @@ export default function Equipamentos() {
           </thead>
 
           <tbody>
+
             {equipamentosFiltrados.map((item) => (
               <tr
                 key={item.id}
@@ -93,22 +110,16 @@ export default function Equipamentos() {
                 <td className="p-3">{item.descricao}</td>
                 <td className="p-3">{item.fabricante}</td>
                 <td className="p-3">{item.modelo}</td>
-                <td className="p-3">
-                  <span className="bg-green-900 text-green-300 px-2 py-1 rounded">
-                    {item.status}
-                  </span>
-                </td>
+                <td className="p-3">{item.status}</td>
               </tr>
             ))}
+
           </tbody>
+
         </table>
 
-        {equipamentosFiltrados.length === 0 && (
-          <div className="text-center text-slate-400 py-8">
-            Nenhum equipamento encontrado.
-          </div>
-        )}
       </div>
+
     </Layout>
   );
 }
