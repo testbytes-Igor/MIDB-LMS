@@ -1,3 +1,4 @@
+import ImportarEquipamentos from "../components/equipamentos/ImportarEquipamentos";
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import Layout from "../components/Layout";
@@ -64,19 +65,24 @@ export default function Equipamentos() {
 
       <div className="flex justify-between items-center mb-6">
 
-        <h1 className="text-3xl font-bold">
-          Equipamentos
-        </h1>
+  <h1 className="text-3xl font-bold">
+    Equipamentos
+  </h1>
 
-        <button
-          onClick={() => setModalAberto(true)}
-          className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg"
-        >
-          + Novo Equipamento
-        </button>
+  <div className="flex gap-2">
 
-      </div>
+    <ImportarEquipamentos />
 
+    <button
+      onClick={() => setModalAberto(true)}
+      className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-lg"
+    >
+      + Novo Equipamento
+    </button>
+
+  </div>
+
+</div>
       <input
         type="text"
         placeholder="Pesquisar equipamento..."
